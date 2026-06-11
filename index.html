@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Javier Martín Larraz — Soluciones IA para empresas</title>
+  <title>Javier Martín Larraz · Soluciones IA para empresas</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -58,7 +58,7 @@
       font-size: 18px; color: var(--muted);
       line-height: 1.6; margin-bottom: 36px;
     }
-    .hero-btns { display: flex; gap: 12px; justify-content: center; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn-primary {
       background: var(--blue); color: white;
       padding: 14px 28px; border-radius: 10px;
@@ -92,6 +92,16 @@
       grid-template-columns: 1fr 1fr;
       gap: 40px;
       align-items: start;
+    }
+    @media (max-width: 700px) {
+      .product-grid { grid-template-columns: 1fr; }
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .hero h1 { font-size: 32px; }
+      section { padding: 60px 20px; }
+      .benefits-grid { grid-template-columns: 1fr 1fr !important; }
+      .cases-grid { grid-template-columns: 1fr !important; }
     }
     .product-info h3 { font-size: 22px; margin-bottom: 12px; }
     .product-info p { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
@@ -137,7 +147,6 @@
       background: var(--blue); color: white;
       border-radius: 12px 12px 0 12px; align-self: flex-end;
     }
-    .msg-typing { color: var(--muted); font-style: italic; }
     .chat-input-area {
       display: flex; gap: 8px; padding: 12px;
       border-top: 1px solid var(--border);
@@ -209,26 +218,163 @@
     }
     .demo-result.show { display: block; }
 
-    /* CONTACT */
-    .contact-card {
+    /* ── NUEVAS SECCIONES ── */
+
+    /* BENEFICIOS */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .benefit-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: box-shadow 0.2s;
+    }
+    .benefit-card:hover { box-shadow: 0 4px 20px rgba(37,99,235,0.1); }
+    .benefit-icon {
+      font-size: 28px;
+    }
+    .benefit-label {
+      font-size: 15px; font-weight: 600; color: var(--text);
+    }
+    .benefit-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.5;
+    }
+    .benefit-source {
+      font-size: 11px; color: var(--blue);
+      border-top: 1px solid var(--blue-light);
+      padding-top: 10px; margin-top: 4px;
+      line-height: 1.4; font-style: italic;
+    }
+
+    /* CASOS DE USO */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .case-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .case-card-header {
+      background: var(--blue-light);
+      padding: 16px 20px;
+      font-weight: 700; font-size: 15px; color: var(--blue);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .case-card-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .case-before-after {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .case-col { display: flex; flex-direction: column; gap: 6px; }
+    .case-col-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px;
+    }
+    .case-col.before .case-col-title { color: #ef4444; }
+    .case-col.after .case-col-title { color: #16a34a; }
+    .case-item {
+      font-size: 12px; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 6px; line-height: 1.4;
+    }
+    .case-item::before { content: "·"; font-weight: 700; flex-shrink: 0; }
+    .case-col.before .case-item::before { color: #ef4444; }
+    .case-col.after .case-item::before { color: #16a34a; }
+    .case-result {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 13px; font-weight: 600; color: #15803d;
+    }
+    .case-disclaimer {
+      font-size: 11px; color: var(--muted);
+      text-align: center; margin-top: 16px; font-style: italic;
+    }
+
+    /* FORMULARIO CONTACTO */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
+    }
+    .contact-left h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+    .contact-left p { color: var(--muted); font-size: 16px; line-height: 1.6; margin-bottom: 24px; }
+    .contact-promise {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .promise-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--muted);
+    }
+    .promise-item::before { content: "✓"; color: var(--blue); font-weight: 700; font-size: 16px; }
+
+    .contact-form {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; font-family: inherit;
+      outline: none; transition: border-color 0.2s;
+      background: white;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--blue); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      background: var(--blue); color: white;
+      border: none; border-radius: 10px;
+      padding: 14px; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--blue-dark); }
+    .form-note { font-size: 12px; color: var(--muted); text-align: center; }
+    .form-success {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 10px; padding: 20px;
+      text-align: center; display: none;
+    }
+    .form-success h3 { color: #15803d; margin-bottom: 6px; }
+    .form-success p { color: var(--muted); font-size: 14px; }
+
+    /* CONTACT OLD CARD — now used as footer CTA strip */
+    .contact-strip {
       background: var(--blue);
       border-radius: 20px;
-      padding: 60px 40px;
-      text-align: center;
-      color: white;
+      padding: 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; flex-wrap: wrap;
+      margin-top: 60px;
     }
-    .contact-card h2 { font-size: 32px; margin-bottom: 12px; }
-    .contact-card p { opacity: 0.85; margin-bottom: 32px; font-size: 16px; }
-    .contact-btns { display: flex; gap: 12px; justify-content: center; }
+    .contact-strip-text h3 { color: white; font-size: 20px; margin-bottom: 6px; }
+    .contact-strip-text p { color: rgba(255,255,255,0.8); font-size: 14px; }
+    .contact-strip-btns { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-white {
       background: white; color: var(--blue);
-      padding: 14px 28px; border-radius: 10px;
-      text-decoration: none; font-weight: 600;
+      padding: 12px 24px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
     }
     .btn-outline {
       background: transparent; color: white;
-      padding: 14px 28px; border-radius: 10px;
-      text-decoration: none; font-weight: 600;
+      padding: 12px 24px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
       border: 2px solid rgba(255,255,255,0.4);
     }
 
@@ -240,231 +386,458 @@
   </style>
 </head>
 <body>
-<!-- NAV -->
-  <nav>
-    <div class="nav-logo">Javier Martín Larraz</div>
-    <div class="nav-links">
-      <a href="#chatbot">Chatbot</a>
-      <a href="#rag">Asistente RAG</a>
-      <a href="#extractor">Extractor</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-    <a href="#contacto" class="nav-cta">Hablemos</a>
-  </nav>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-badge">🤖 Soluciones IA para PYMEs españolas</div>
-    <h1>Tu empresa más inteligente con <span>IA a medida</span></h1>
-    <p>Construyo productos de inteligencia artificial cerrados y listos para usar. Sin suscripciones, sin complicaciones — tú eres el dueño.</p>
-    <div class="hero-btns">
-      <a href="#chatbot" class="btn-primary">Ver demos</a>
-      <a href="#contacto" class="btn-secondary">Contactar</a>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Javier Martín Larraz</div>
+  <div class="nav-links">
+    <a href="#beneficios">Resultados</a>
+    <a href="#chatbot">Productos</a>
+    <a href="#casos">Casos de uso</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="#contacto" class="nav-cta">Solicitar propuesta</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🤖 IA aplicada a tu negocio · Proyectos a precio fijo</div>
+  <h1>Automatiza lo que te <span>roba tiempo</span> cada día</h1>
+  <p>Construyo herramientas de IA a medida para pequeñas y medianas empresas. Sin suscripciones mensuales. Pagas una vez y la herramienta es tuya.</p>
+  <div class="hero-btns">
+    <a href="#contacto" class="btn-primary">Ver si encaja en mi empresa</a>
+    <a href="#chatbot" class="btn-secondary">Ver demos</a>
+  </div>
+</div>
+
+<!-- ── BENEFICIOS ── -->
+<section id="beneficios">
+  <div class="section-inner">
+    <div class="section-tag">Por qué funciona</div>
+    <div class="section-title">Lo que cambia cuando automatizas</div>
+    <div class="section-desc">No vendo tecnología. Vendo horas recuperadas, clientes que no se pierden y equipos que trabajan en lo que importa.</div>
+    <div class="benefits-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">📞</div>
+        <div class="benefit-label">Dejas de responder las mismas preguntas cada día</div>
+        <div class="benefit-desc">Horarios, precios, disponibilidad: la IA lo responde sola. Tú solo ves los contactos que ya están listos para comprar.</div>
+        <div class="benefit-source">Según IBM, los chatbots gestionan hasta el 80% de las consultas rutinarias sin intervención humana.</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🕐</div>
+        <div class="benefit-label">Tu negocio responde aunque estés durmiendo</div>
+        <div class="benefit-desc">Un cliente que pregunta a las 11 de la noche obtiene respuesta al momento. No espera, no se va a la competencia.</div>
+        <div class="benefit-source">El 74% de las empresas cita la disponibilidad 24/7 como la principal razón para adoptar chatbots. (Grand View Research)</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">📋</div>
+        <div class="benefit-label">El papeleo deja de ocupar horas de tu equipo</div>
+        <div class="benefit-desc">Facturas y formularios procesados en segundos. Lo que antes requería introducción manual ahora es automático.</div>
+        <div class="benefit-source">Los chatbots de IA reducen las consultas por email un 43% en el primer año de uso. (MarketsandMarkets)</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">💶</div>
+        <div class="benefit-label">Precio fijo, sin sorpresas</div>
+        <div class="benefit-desc">Sabes exactamente cuánto vas a pagar antes de empezar. Sin cuotas mensuales, sin contratos largos, sin letra pequeña.</div>
+        <div class="benefit-source">Las empresas que usan IA en atención al cliente reportan una reducción media del 30% en costes operativos. (IBM, 2025)</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-label">En días tienes algo funcionando, no en meses</div>
+        <div class="benefit-desc">Entrega en 48–72 horas para proyectos estándar. Sin reuniones interminables ni procesos de consultoría largos.</div>
+        <div class="benefit-source">El 95% de los responsables en empresas con IA implementada reportan ahorro de tiempo y reducción de costes. (Salesforce, 2024)</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🔒</div>
+        <div class="benefit-label">La herramienta es tuya, no de una plataforma</div>
+        <div class="benefit-desc">Código y datos en tu poder. No dependes de que un tercero suba precios o cierre el servicio mañana.</div>
+        <div class="benefit-source">Para 2027, el 25% de las organizaciones usará chatbots como canal principal de atención al cliente. (Gartner)</div>
+      </div>
+
     </div>
   </div>
+</section>
 
-  <!-- CHATBOT -->
-  <section id="chatbot">
-    <div class="section-inner">
-      <div class="product-grid">
-        <div class="product-info">
-          <div class="section-tag">Producto 1</div>
-          <div class="section-title">Chatbot de atención al cliente</div>
-          <p class="section-desc">Tu web responde preguntas, filtra clientes y recoge contactos las 24 horas — sin que tú tengas que estar.</p>
-          <ul class="feature-list">
-            <li>Responde preguntas frecuentes automáticamente</li>
-            <li>Recoge nombre y teléfono de clientes interesados</li>
-            <li>Se adapta al tono y sector de tu empresa</li>
-            <li>Se instala en cualquier web con una línea de código</li>
-            <li>Entrega en 48-72 horas</li>
-          </ul>
-        </div>
-        <div>
-          <div class="chat-demo">
-            <div class="chat-header">
-              <div class="chat-dot"></div>
-              Asistente — Clínica DentPlus
-            </div>
-            <div class="chat-messages" id="chat1-messages">
-              <div class="msg msg-bot">¡Hola! Soy el asistente de Clínica DentPlus. ¿En qué puedo ayudarte hoy?</div>
-            </div>
-            <div class="suggested-questions" id="chat1-suggestions">
-              <button class="suggested-btn" onclick="askDemo1('¿Cuáles son vuestros horarios?')">¿Horarios?</button>
-              <button class="suggested-btn" onclick="askDemo1('¿Aceptáis nuevos pacientes?')">¿Nuevos pacientes?</button>
-              <button class="suggested-btn" onclick="askDemo1('¿Cuánto cuesta una limpieza?')">¿Precios?</button>
-            </div>
-            <div class="chat-input-area">
-              <input class="chat-input" id="chat1-input" type="text" placeholder="Escribe una pregunta..." onkeydown="if(event.key==='Enter') askDemo1(this.value)">
-              <button class="chat-send" onclick="askDemo1(document.getElementById('chat1-input').value)">Enviar</button>
-            </div>
+<!-- CHATBOT -->
+<section id="chatbot">
+  <div class="section-inner">
+    <div class="product-grid">
+      <div class="product-info">
+        <div class="section-tag">Producto 1</div>
+        <div class="section-title">Chatbot de atención al cliente</div>
+        <p class="section-desc">Tu web responde preguntas, filtra clientes y recoge contactos las 24 horas. Sin que tú tengas que estar.</p>
+        <ul class="feature-list">
+          <li>Responde preguntas frecuentes automáticamente</li>
+          <li>Recoge nombre y teléfono de clientes interesados</li>
+          <li>Se adapta al tono y sector de tu empresa</li>
+          <li>Se instala en cualquier web con una línea de código</li>
+          <li>Entrega en 48-72 horas</li>
+        </ul>
+      </div>
+      <div>
+        <div class="chat-demo">
+          <div class="chat-header">
+            <div class="chat-dot"></div>
+            Asistente · Clínica DentPlus
+          </div>
+          <div class="chat-messages" id="chat1-messages">
+            <div class="msg msg-bot">¡Hola! Soy el asistente de Clínica DentPlus. ¿En qué puedo ayudarte hoy?</div>
+          </div>
+          <div class="suggested-questions" id="chat1-suggestions">
+            <button class="suggested-btn" onclick="askDemo1('¿Cuáles son vuestros horarios?')">¿Horarios?</button>
+            <button class="suggested-btn" onclick="askDemo1('¿Aceptáis nuevos pacientes?')">¿Nuevos pacientes?</button>
+            <button class="suggested-btn" onclick="askDemo1('¿Cuánto cuesta una limpieza?')">¿Precios?</button>
+          </div>
+          <div class="chat-input-area">
+            <input class="chat-input" id="chat1-input" type="text" placeholder="Escribe una pregunta..." onkeydown="if(event.key==='Enter') askDemo1(this.value)">
+            <button class="chat-send" onclick="askDemo1(document.getElementById('chat1-input').value)">Enviar</button>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- RAG -->
-  <section id="rag">
-    <div class="section-inner">
-      <div class="product-grid">
-        <div>
-          <div class="chat-demo">
-            <div class="chat-header">
-              <div class="chat-dot"></div>
-              Asistente RAG — Inmobiliaria Nexo
-            </div>
-            <div class="chat-messages" id="chat2-messages">
-              <div class="msg msg-bot">Hola, soy el asistente de Inmobiliaria Nexo. Tengo acceso a todos nuestros documentos internos. ¿Qué necesitas saber?</div>
-            </div>
-            <div class="suggested-questions">
-              <button class="suggested-btn" onclick="askDemo2('¿Qué documentos necesita un comprador extranjero?')">Comprador extranjero</button>
-              <button class="suggested-btn" onclick="askDemo2('¿Cuál es el proceso de firma?')">Proceso de firma</button>
-              <button class="suggested-btn" onclick="askDemo2('¿Qué comisión aplicamos?')">Comisiones</button>
-            </div>
-            <div class="chat-input-area">
-              <input class="chat-input" id="chat2-input" type="text" placeholder="Pregunta sobre los documentos..." onkeydown="if(event.key==='Enter') askDemo2(this.value)">
-              <button class="chat-send" onclick="askDemo2(document.getElementById('chat2-input').value)">Enviar</button>
-            </div>
+<!-- RAG -->
+<section id="rag">
+  <div class="section-inner">
+    <div class="product-grid">
+      <div>
+        <div class="chat-demo">
+          <div class="chat-header">
+            <div class="chat-dot"></div>
+            Asistente RAG · Inmobiliaria Nexo
+          </div>
+          <div class="chat-messages" id="chat2-messages">
+            <div class="msg msg-bot">Hola, soy el asistente de Inmobiliaria Nexo. Tengo acceso a todos nuestros documentos internos. ¿Qué necesitas saber?</div>
+          </div>
+          <div class="suggested-questions">
+            <button class="suggested-btn" onclick="askDemo2('¿Qué documentos necesita un comprador extranjero?')">Comprador extranjero</button>
+            <button class="suggested-btn" onclick="askDemo2('¿Cuál es el proceso de firma?')">Proceso de firma</button>
+            <button class="suggested-btn" onclick="askDemo2('¿Qué comisión aplicamos?')">Comisiones</button>
+          </div>
+          <div class="chat-input-area">
+            <input class="chat-input" id="chat2-input" type="text" placeholder="Pregunta sobre los documentos..." onkeydown="if(event.key==='Enter') askDemo2(this.value)">
+            <button class="chat-send" onclick="askDemo2(document.getElementById('chat2-input').value)">Enviar</button>
           </div>
         </div>
-        <div class="product-info">
-          <div class="section-tag">Producto 2</div>
-          <div class="section-title">Asistente con documentos (RAG)</div>
-          <p class="section-desc">Tu equipo hace preguntas y el sistema responde basándose en tus manuales, contratos y documentos internos.</p>
-          <ul class="feature-list">
-            <li>Responde solo con información de tus documentos</li>
-            <li>Compatible con PDFs, manuales y guías internas</li>
-            <li>Ideal para onboarding, soporte técnico y consultas legales</li>
-            <li>Panel de administración para subir documentos</li>
-            <li>Nunca se inventa información</li>
-          </ul>
-        </div>
+      </div>
+      <div class="product-info">
+        <div class="section-tag">Producto 2</div>
+        <div class="section-title">Asistente con documentos (RAG)</div>
+        <p class="section-desc">Tu equipo hace preguntas y el sistema responde basándose en tus manuales, contratos y documentos internos.</p>
+        <ul class="feature-list">
+          <li>Responde solo con información de tus documentos</li>
+          <li>Compatible con PDFs, manuales y guías internas</li>
+          <li>Ideal para onboarding, soporte técnico y consultas legales</li>
+          <li>Panel de administración para subir documentos</li>
+          <li>Nunca se inventa información</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- EXTRACTOR -->
-  <section id="extractor">
-    <div class="section-inner">
-      <div class="product-grid">
-        <div class="product-info">
-          <div class="section-tag">Producto 3</div>
-          <div class="section-title">Extractor de datos de documentos</div>
-          <p class="section-desc">Sube tus facturas, contratos o formularios y recibe los datos en un Excel listo para usar en segundos.</p>
-          <ul class="feature-list">
-            <li>Procesa facturas, contratos y formularios PDF</li>
-            <li>Extrae los campos que tú elijas</li>
-            <li>Exporta a Excel o JSON</li>
-            <li>Procesa varios documentos a la vez</li>
-            <li>Ideal para gestorías, inmobiliarias y empresas con papeleo</li>
-          </ul>
-        </div>
-        <div>
-          <div class="extractor-demo">
-            <div class="demo-header">📄 Demo — Extractor de facturas</div>
-            <div class="demo-body">
-              <div class="demo-file" id="demo-file" onclick="simulateUpload()">
-                📂 Haz clic para simular la subida de una factura
-              </div>
-              <div class="demo-fields">
-                <div class="demo-field"><span>Campo:</span> Nombre empresa</div>
-                <div class="demo-field"><span>Campo:</span> Fecha de factura</div>
-                <div class="demo-field"><span>Campo:</span> Importe total</div>
-                <div class="demo-field"><span>Campo:</span> NIF / CIF</div>
-              </div>
-              <button class="demo-run" onclick="runExtractor()">Extraer datos</button>
-              <div class="demo-result" id="demo-result">
+<!-- EXTRACTOR -->
+<section id="extractor">
+  <div class="section-inner">
+    <div class="product-grid">
+      <div class="product-info">
+        <div class="section-tag">Producto 3</div>
+        <div class="section-title">Extractor de datos de documentos</div>
+        <p class="section-desc">Sube tus facturas, contratos o formularios y recibe los datos en un Excel listo para usar en segundos.</p>
+        <ul class="feature-list">
+          <li>Procesa facturas, contratos y formularios PDF</li>
+          <li>Extrae los campos que tú elijas</li>
+          <li>Exporta a Excel o JSON</li>
+          <li>Procesa varios documentos a la vez</li>
+          <li>Ideal para gestorías, inmobiliarias y empresas con papeleo</li>
+        </ul>
+      </div>
+      <div>
+        <div class="extractor-demo">
+          <div class="demo-header">📄 Demo · Extractor de facturas</div>
+          <div class="demo-body">
+            <div class="demo-file" id="demo-file" onclick="simulateUpload()">
+              📂 Haz clic para simular la subida de una factura
+            </div>
+            <div class="demo-fields">
+              <div class="demo-field"><span>Campo:</span> Nombre empresa</div>
+              <div class="demo-field"><span>Campo:</span> Fecha de factura</div>
+              <div class="demo-field"><span>Campo:</span> Importe total</div>
+              <div class="demo-field"><span>Campo:</span> NIF / CIF</div>
+            </div>
+            <button class="demo-run" onclick="runExtractor()">Extraer datos</button>
+            <div class="demo-result" id="demo-result">
 {
   "empresa": "Suministros García S.L.",
   "fecha": "03/06/2026",
   "importe_total": "1.243,50 €",
   "nif": "B-12345678"
 }
-              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTACTO -->
-  <section id="contacto">
-    <div class="section-inner">
-      <div class="contact-card">
-        <h2>¿Hablamos?</h2>
-        <p>Cuéntame qué necesita tu empresa y te preparo una propuesta en 24 horas.</p>
-        <div class="contact-btns">
-          <a href="mailto:jmartinlarraz@gmail.com" class="btn-white">Enviar email</a>
-          <a href="https://www.linkedin.com/in/javier-martin-larraz/" target="_blank" class="btn-outline">LinkedIn</a>
+<!-- ── CASOS DE USO ── -->
+<section id="casos">
+  <div class="section-inner">
+    <div class="section-tag">Casos de uso</div>
+    <div class="section-title">Empresas que podrían ser la tuya</div>
+    <div class="section-desc">Ejemplos ilustrativos de cómo cambia el día a día con una herramienta de IA bien implementada.</div>
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <div class="case-card-header">🦷 Clínica dental · 300 visitas/mes</div>
+        <div class="case-card-body">
+          <div class="case-before-after">
+            <div class="case-col before">
+              <div class="case-col-title">Antes</div>
+              <div class="case-item">40 llamadas diarias, muchas repetitivas</div>
+              <div class="case-item">Clientes perdidos fuera de horario</div>
+              <div class="case-item">Recepcionista saturada con preguntas básicas</div>
+            </div>
+            <div class="case-col after">
+              <div class="case-col-title">Después</div>
+              <div class="case-item">El chatbot responde horarios y precios 24/7</div>
+              <div class="case-item">Recoge nombre y teléfono automáticamente</div>
+              <div class="case-item">Recepcionista solo gestiona citas confirmadas</div>
+            </div>
+          </div>
+          <div class="case-result">📉 La recepcionista deja de gestionar preguntas básicas y se centra en pacientes reales</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header">🏢 Inmobiliaria · 5 agentes</div>
+        <div class="case-card-body">
+          <div class="case-before-after">
+            <div class="case-col before">
+              <div class="case-col-title">Antes</div>
+              <div class="case-item">Agentes buscando info en PDFs y emails</div>
+              <div class="case-item">Onboarding de nuevos empleados lento</div>
+              <div class="case-item">Procedimientos dispersos en carpetas</div>
+            </div>
+            <div class="case-col after">
+              <div class="case-col-title">Después</div>
+              <div class="case-item">Asistente responde en segundos con fuente exacta</div>
+              <div class="case-item">Nuevos agentes operativos desde el primer día</div>
+              <div class="case-item">Toda la información centralizada y accesible</div>
+            </div>
+          </div>
+          <div class="case-result">⏱ Los agentes encuentran la información en segundos, no rebuscando en carpetas</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header">📊 Gestoría · 200 facturas/mes</div>
+        <div class="case-card-body">
+          <div class="case-before-after">
+            <div class="case-col before">
+              <div class="case-col-title">Antes</div>
+              <div class="case-item">Introducción manual de datos en Excel</div>
+              <div class="case-item">Errores de transcripción frecuentes</div>
+              <div class="case-item">4–5h semanales solo en ese proceso</div>
+            </div>
+            <div class="case-col after">
+              <div class="case-col-title">Después</div>
+              <div class="case-item">Facturas procesadas automáticamente al subirlas</div>
+              <div class="case-item">Excel listo para revisar en segundos</div>
+              <div class="case-item">El equipo dedica ese tiempo a tareas de valor</div>
+            </div>
+          </div>
+          <div class="case-result">🕐 El equipo dedica ese tiempo a revisar, no a teclear datos a mano</div>
+        </div>
+      </div>
+
+    </div>
+    <p class="case-disclaimer">* Ejemplos ilustrativos basados en casos de uso habituales. Los resultados varían según el volumen y tipo de negocio.</p>
+  </div>
+</section>
+
+<!-- ── CONTACTO CON FORMULARIO ── -->
+<section id="contacto" style="background: var(--bg);">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="section-tag">Contacto</div>
+        <h2>Descubre si la IA puede ahorrarte horas cada semana</h2>
+        <p>Cuéntame qué proceso te lleva más tiempo o cuál es tu mayor dolor de cabeza operativo. En menos de 24 horas te digo si tiene solución y cuánto costaría.</p>
+        <div class="contact-promise">
+          <div class="promise-item">Respuesta en menos de 24 horas</div>
+          <div class="promise-item">Propuesta a precio fijo, sin compromisos</div>
+          <div class="promise-item">Sin tecnicismos. Te explico todo en lenguaje normal.</div>
+          <div class="promise-item">Si no encaja, te lo digo con honestidad</div>
+        </div>
+        <div class="contact-strip" style="margin-top: 32px;">
+          <div class="contact-strip-text">
+            <h3>¿Prefieres escribir directamente?</h3>
+            <p>También puedes contactarme por email o LinkedIn</p>
+          </div>
+          <div class="contact-strip-btns">
+            <a href="mailto:jmartinlarraz@gmail.com" class="btn-white">Email</a>
+            <a href="https://www.linkedin.com/in/javier-martin-larraz/" target="_blank" class="btn-outline">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div id="contact-form-wrap" style="background:white; border:1px solid var(--border); border-radius:16px; padding:32px; box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
+          <div class="contact-form" id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Nombre</label>
+                <input id="f-name" type="text" placeholder="Tu nombre">
+              </div>
+              <div class="form-group">
+                <label for="f-company">Empresa</label>
+                <input id="f-company" type="text" placeholder="Nombre de tu empresa">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email de contacto</label>
+              <input id="f-email" type="email" placeholder="tu@empresa.com">
+            </div>
+            <div class="form-group">
+              <label for="f-sector">¿A qué se dedica tu empresa?</label>
+              <select id="f-sector">
+                <option value="">Selecciona tu sector</option>
+                <option>Clínica / Salud</option>
+                <option>Inmobiliaria</option>
+                <option>Gestoría / Asesoría</option>
+                <option>Comercio / Retail</option>
+                <option>Hostelería</option>
+                <option>Servicios profesionales</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-problem">¿Qué proceso te gustaría automatizar?</label>
+              <textarea id="f-problem" placeholder="Ej: Recibo 50 emails al día con las mismas preguntas sobre precios y disponibilidad..."></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()">Enviar, quiero saber más</button>
+            <p class="form-note">Sin spam. Solo te escribo si creo que puedo ayudarte.</p>
+          </div>
+          <div class="form-success" id="form-success">
+            <h3>✅ ¡Mensaje recibido!</h3>
+            <p>Te respondo en menos de 24 horas con una valoración honesta de si la IA puede ayudarte.</p>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2026 Javier Martín Larraz · Soluciones IA para empresas</p>
-  </footer>
+<footer>
+  <p>© 2026 Javier Martín Larraz · Soluciones IA para empresas</p>
+</footer>
 
-  <script>
-    // DEMO CHATBOT 1 — Clínica dental
-    const responses1 = {
-      "¿Cuáles son vuestros horarios?": "Abrimos de lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 14:00. ¿Quieres que te ayude a pedir cita?",
-      "¿Aceptáis nuevos pacientes?": "¡Claro! Estamos aceptando nuevos pacientes. Puedo recogerte el nombre y teléfono y os llamamos para confirmar la primera visita.",
-      "¿Cuánto cuesta una limpieza?": "La limpieza dental completa tiene un precio de 65€ e incluye revisión con el doctor. ¿Quieres más información sobre otros tratamientos?",
-    };
-    const default1 = "Entiendo tu consulta. Para darte información más detallada, ¿me puedes dejar tu nombre y teléfono? Nos pondremos en contacto contigo en menos de 2 horas.";
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // DEMO CHATBOT 1 — Clínica dental
+  const responses1 = {
+    "¿Cuáles son vuestros horarios?": "Abrimos de lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 14:00. ¿Quieres que te ayude a pedir cita?",
+    "¿Aceptáis nuevos pacientes?": "¡Claro! Estamos aceptando nuevos pacientes. Puedo recogerte el nombre y teléfono y os llamamos para confirmar la primera visita.",
+    "¿Cuánto cuesta una limpieza?": "La limpieza dental completa tiene un precio de 65€ e incluye revisión con el doctor. ¿Quieres más información sobre otros tratamientos?",
+  };
+  const default1 = "Entiendo tu consulta. Para darte información más detallada, ¿me puedes dejar tu nombre y teléfono? Nos pondremos en contacto contigo en menos de 2 horas.";
 
-    function askDemo1(text) {
-      if (!text.trim()) return;
-      document.getElementById('chat1-input').value = '';
-      document.getElementById('chat1-suggestions').style.display = 'none';
-      addMsg('chat1-messages', text, 'user');
-      setTimeout(() => {
-        const reply = responses1[text] || default1;
-        addMsg('chat1-messages', reply, 'bot');
-      }, 600);
+  function askDemo1(text) {
+    if (!text.trim()) return;
+    document.getElementById('chat1-input').value = '';
+    document.getElementById('chat1-suggestions').style.display = 'none';
+    addMsg('chat1-messages', text, 'user');
+    setTimeout(() => {
+      const reply = responses1[text] || default1;
+      addMsg('chat1-messages', reply, 'bot');
+    }, 600);
+  }
+
+  // DEMO CHATBOT 2 — RAG inmobiliaria
+  const responses2 = {
+    "¿Qué documentos necesita un comprador extranjero?": "Según nuestro manual, un comprador extranjero necesita: NIE vigente, pasaporte, justificante de fondos y en caso de hipoteca, nóminas de los últimos 3 meses traducidas. ¿Necesitas más detalles?",
+    "¿Cuál es el proceso de firma?": "El proceso tiene 3 pasos: (1) Reserva con señal de 3.000€, (2) Contrato de arras en 10 días, (3) Firma ante notario en un plazo máximo de 60 días. ¿Te explico algún paso en detalle?",
+    "¿Qué comisión aplicamos?": "Según nuestra política interna, la comisión estándar es del 3% + IVA sobre el precio de venta, negociable en operaciones superiores a 500.000€. ¿Necesitas el desglose para una operación concreta?",
+  };
+  const default2 = "He buscado en los documentos internos pero no tengo información específica sobre eso. Te recomiendo consultar directamente con el equipo o revisar el manual de procedimientos actualizado.";
+
+  function askDemo2(text) {
+    if (!text.trim()) return;
+    document.getElementById('chat2-input').value = '';
+    addMsg('chat2-messages', text, 'user');
+    setTimeout(() => {
+      const reply = responses2[text] || default2;
+      addMsg('chat2-messages', reply, 'bot');
+    }, 600);
+  }
+
+  // DEMO EXTRACTOR
+  function simulateUpload() {
+    const el = document.getElementById('demo-file');
+    el.classList.add('active');
+    el.textContent = '✅ factura_junio_2026.pdf cargada';
+  }
+
+  function runExtractor() {
+    setTimeout(() => {
+      document.getElementById('demo-result').classList.add('show');
+    }, 800);
+  }
+
+  function addMsg(containerId, text, role) {
+    const container = document.getElementById(containerId);
+    const div = document.createElement('div');
+    div.className = `msg msg-${role}`;
+    div.textContent = text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // EMAILJS
+  emailjs.init('C-sYnWbPdIKKluW1L');
+
+  async function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const sector = document.getElementById('f-sector').value;
+    const message = document.getElementById('f-problem').value.trim();
+
+    if (!name || !email) {
+      alert('Por favor, rellena al menos el nombre y el email.');
+      return;
     }
 
-    // DEMO CHATBOT 2 — RAG inmobiliaria
-    const responses2 = {
-      "¿Qué documentos necesita un comprador extranjero?": "Según nuestro manual, un comprador extranjero necesita: NIE vigente, pasaporte, justificante de fondos y en caso de hipoteca, nóminas de los últimos 3 meses traducidas. ¿Necesitas más detalles?",
-      "¿Cuál es el proceso de firma?": "El proceso tiene 3 pasos: (1) Reserva con señal de 3.000€, (2) Contrato de arras en 10 días, (3) Firma ante notario en un plazo máximo de 60 días. ¿Te explico algún paso en detalle?",
-      "¿Qué comisión aplicamos?": "Según nuestra política interna, la comisión estándar es del 3% + IVA sobre el precio de venta, negociable en operaciones superiores a 500.000€. ¿Necesitas el desglose para una operación concreta?",
-    };
-    const default2 = "He buscado en los documentos internos pero no tengo información específica sobre eso. Te recomiendo consultar directamente con el equipo o revisar el manual de procedimientos actualizado.";
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
 
-    function askDemo2(text) {
-      if (!text.trim()) return;
-      document.getElementById('chat2-input').value = '';
-      addMsg('chat2-messages', text, 'user');
-      setTimeout(() => {
-        const reply = responses2[text] || default2;
-        addMsg('chat2-messages', reply, 'bot');
-      }, 600);
+    try {
+      await emailjs.send('service_h1b50i8', 'template_sh3idrs', {
+        from_name: name,
+        company: company || 'No indicado',
+        reply_to: email,
+        sector: sector || 'No indicado',
+        message: message || 'No indicado',
+      });
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } catch (err) {
+      alert('Ha habido un error al enviar. Puedes contactarme directamente en jmartinlarraz@gmail.com');
+      btn.textContent = 'Enviar, quiero saber más';
+      btn.disabled = false;
     }
-
-    // DEMO EXTRACTOR
-    function simulateUpload() {
-      const el = document.getElementById('demo-file');
-      el.classList.add('active');
-      el.textContent = '✅ factura_junio_2026.pdf cargada';
-    }
-
-    function runExtractor() {
-      setTimeout(() => {
-        document.getElementById('demo-result').classList.add('show');
-      }, 800);
-    }
-
-    function addMsg(containerId, text, role) {
-      const container = document.getElementById(containerId);
-      const div = document.createElement('div');
-      div.className = `msg msg-${role}`;
-      div.textContent = text;
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-    }
-  </script>
+  }
+</script>
 </body>
 </html>
