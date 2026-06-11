@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javier Martín Larraz — Soluciones IA para empresas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    body { font-family: system-ui, sans-serif; color: var(--text); background: white; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      background: white; border-bottom: 1px solid var(--border);
+      padding: 16px 40px; display: flex;
+      justify-content: space-between; align-items: center;
+      z-index: 100;
+    }
+    .nav-logo { font-weight: 700; font-size: 18px; color: var(--blue); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--blue); color: white;
+      padding: 8px 20px; border-radius: 8px;
+      text-decoration: none; font-size: 14px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 140px 40px 80px;
+      max-width: 800px; margin: 0 auto;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--blue-light); color: var(--blue);
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 13px; font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 48px; font-weight: 800;
+      line-height: 1.15; margin-bottom: 20px;
+      color: var(--text);
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      font-size: 18px; color: var(--muted);
+      line-height: 1.6; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; }
+    .btn-primary {
+      background: var(--blue); color: white;
+      padding: 14px 28px; border-radius: 10px;
+      text-decoration: none; font-weight: 600;
+    }
+    .btn-secondary {
+      background: white; color: var(--text);
+      padding: 14px 28px; border-radius: 10px;
+      text-decoration: none; font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 40px; }
+    section:nth-child(even) { background: var(--bg); }
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-light); color: var(--blue);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .section-title { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+    .section-desc { color: var(--muted); font-size: 16px; margin-bottom: 40px; line-height: 1.6; }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .product-info h3 { font-size: 22px; margin-bottom: 12px; }
+    .product-info p { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .feature-list li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; color: var(--muted);
+    }
+    .feature-list li::before { content: "✓"; color: var(--blue); font-weight: 700; }
+
+    /* CHAT DEMO */
+    .chat-demo {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .chat-header {
+      background: var(--blue); color: white;
+      padding: 14px 16px; font-weight: 600; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .chat-dot {
+      width: 8px; height: 8px;
+      background: #4ade80; border-radius: 50%;
+    }
+    .chat-messages {
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 240px; max-height: 280px;
+      overflow-y: auto;
+    }
+    .msg {
+      padding: 10px 14px; border-radius: 12px;
+      font-size: 13px; line-height: 1.5; max-width: 85%;
+    }
+    .msg-bot {
+      background: var(--bg); color: var(--text);
+      border-radius: 12px 12px 12px 0; align-self: flex-start;
+    }
+    .msg-user {
+      background: var(--blue); color: white;
+      border-radius: 12px 12px 0 12px; align-self: flex-end;
+    }
+    .msg-typing { color: var(--muted); font-style: italic; }
+    .chat-input-area {
+      display: flex; gap: 8px; padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1; padding: 8px 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; outline: none;
+    }
+    .chat-send {
+      background: var(--blue); color: white;
+      border: none; border-radius: 8px;
+      padding: 8px 14px; cursor: pointer; font-size: 13px;
+    }
+    .suggested-questions {
+      padding: 0 12px 12px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .suggested-btn {
+      background: var(--blue-light); color: var(--blue);
+      border: none; border-radius: 20px;
+      padding: 6px 12px; font-size: 12px;
+      cursor: pointer;
+    }
+    .suggested-btn:hover { background: #dbeafe; }
+
+    /* EXTRACTOR DEMO */
+    .extractor-demo {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .demo-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px; font-weight: 600; font-size: 14px;
+    }
+    .demo-body { padding: 20px; }
+    .demo-file {
+      border: 2px dashed var(--border);
+      border-radius: 8px; padding: 20px;
+      text-align: center; color: var(--muted);
+      font-size: 13px; margin-bottom: 16px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .demo-file.active { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+    .demo-fields { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .demo-field {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg); padding: 8px 12px;
+      border-radius: 8px; font-size: 13px;
+    }
+    .demo-field span { color: var(--blue); font-weight: 600; }
+    .demo-run {
+      width: 100%; padding: 10px;
+      background: var(--blue); color: white;
+      border: none; border-radius: 8px;
+      cursor: pointer; font-size: 14px; font-weight: 600;
+    }
+    .demo-result {
+      margin-top: 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px; padding: 14px;
+      font-size: 12px; font-family: monospace;
+      display: none; line-height: 1.8;
+    }
+    .demo-result.show { display: block; }
+
+    /* CONTACT */
+    .contact-card {
+      background: var(--blue);
+      border-radius: 20px;
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+    }
+    .contact-card h2 { font-size: 32px; margin-bottom: 12px; }
+    .contact-card p { opacity: 0.85; margin-bottom: 32px; font-size: 16px; }
+    .contact-btns { display: flex; gap: 12px; justify-content: center; }
+    .btn-white {
+      background: white; color: var(--blue);
+      padding: 14px 28px; border-radius: 10px;
+      text-decoration: none; font-weight: 600;
+    }
+    .btn-outline {
+      background: transparent; color: white;
+      padding: 14px 28px; border-radius: 10px;
+      text-decoration: none; font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    footer {
+      text-align: center; padding: 24px;
+      color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+<!-- NAV -->
+  <nav>
+    <div class="nav-logo">Javier Martín Larraz</div>
+    <div class="nav-links">
+      <a href="#chatbot">Chatbot</a>
+      <a href="#rag">Asistente RAG</a>
+      <a href="#extractor">Extractor</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Hablemos</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🤖 Soluciones IA para PYMEs españolas</div>
+    <h1>Tu empresa más inteligente con <span>IA a medida</span></h1>
+    <p>Construyo productos de inteligencia artificial cerrados y listos para usar. Sin suscripciones, sin complicaciones — tú eres el dueño.</p>
+    <div class="hero-btns">
+      <a href="#chatbot" class="btn-primary">Ver demos</a>
+      <a href="#contacto" class="btn-secondary">Contactar</a>
+    </div>
+  </div>
+
+  <!-- CHATBOT -->
+  <section id="chatbot">
+    <div class="section-inner">
+      <div class="product-grid">
+        <div class="product-info">
+          <div class="section-tag">Producto 1</div>
+          <div class="section-title">Chatbot de atención al cliente</div>
+          <p class="section-desc">Tu web responde preguntas, filtra clientes y recoge contactos las 24 horas — sin que tú tengas que estar.</p>
+          <ul class="feature-list">
+            <li>Responde preguntas frecuentes automáticamente</li>
+            <li>Recoge nombre y teléfono de clientes interesados</li>
+            <li>Se adapta al tono y sector de tu empresa</li>
+            <li>Se instala en cualquier web con una línea de código</li>
+            <li>Entrega en 48-72 horas</li>
+          </ul>
+        </div>
+        <div>
+          <div class="chat-demo">
+            <div class="chat-header">
+              <div class="chat-dot"></div>
+              Asistente — Clínica DentPlus
+            </div>
+            <div class="chat-messages" id="chat1-messages">
+              <div class="msg msg-bot">¡Hola! Soy el asistente de Clínica DentPlus. ¿En qué puedo ayudarte hoy?</div>
+            </div>
+            <div class="suggested-questions" id="chat1-suggestions">
+              <button class="suggested-btn" onclick="askDemo1('¿Cuáles son vuestros horarios?')">¿Horarios?</button>
+              <button class="suggested-btn" onclick="askDemo1('¿Aceptáis nuevos pacientes?')">¿Nuevos pacientes?</button>
+              <button class="suggested-btn" onclick="askDemo1('¿Cuánto cuesta una limpieza?')">¿Precios?</button>
+            </div>
+            <div class="chat-input-area">
+              <input class="chat-input" id="chat1-input" type="text" placeholder="Escribe una pregunta..." onkeydown="if(event.key==='Enter') askDemo1(this.value)">
+              <button class="chat-send" onclick="askDemo1(document.getElementById('chat1-input').value)">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAG -->
+  <section id="rag">
+    <div class="section-inner">
+      <div class="product-grid">
+        <div>
+          <div class="chat-demo">
+            <div class="chat-header">
+              <div class="chat-dot"></div>
+              Asistente RAG — Inmobiliaria Nexo
+            </div>
+            <div class="chat-messages" id="chat2-messages">
+              <div class="msg msg-bot">Hola, soy el asistente de Inmobiliaria Nexo. Tengo acceso a todos nuestros documentos internos. ¿Qué necesitas saber?</div>
+            </div>
+            <div class="suggested-questions">
+              <button class="suggested-btn" onclick="askDemo2('¿Qué documentos necesita un comprador extranjero?')">Comprador extranjero</button>
+              <button class="suggested-btn" onclick="askDemo2('¿Cuál es el proceso de firma?')">Proceso de firma</button>
+              <button class="suggested-btn" onclick="askDemo2('¿Qué comisión aplicamos?')">Comisiones</button>
+            </div>
+            <div class="chat-input-area">
+              <input class="chat-input" id="chat2-input" type="text" placeholder="Pregunta sobre los documentos..." onkeydown="if(event.key==='Enter') askDemo2(this.value)">
+              <button class="chat-send" onclick="askDemo2(document.getElementById('chat2-input').value)">Enviar</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="section-tag">Producto 2</div>
+          <div class="section-title">Asistente con documentos (RAG)</div>
+          <p class="section-desc">Tu equipo hace preguntas y el sistema responde basándose en tus manuales, contratos y documentos internos.</p>
+          <ul class="feature-list">
+            <li>Responde solo con información de tus documentos</li>
+            <li>Compatible con PDFs, manuales y guías internas</li>
+            <li>Ideal para onboarding, soporte técnico y consultas legales</li>
+            <li>Panel de administración para subir documentos</li>
+            <li>Nunca se inventa información</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRACTOR -->
+  <section id="extractor">
+    <div class="section-inner">
+      <div class="product-grid">
+        <div class="product-info">
+          <div class="section-tag">Producto 3</div>
+          <div class="section-title">Extractor de datos de documentos</div>
+          <p class="section-desc">Sube tus facturas, contratos o formularios y recibe los datos en un Excel listo para usar en segundos.</p>
+          <ul class="feature-list">
+            <li>Procesa facturas, contratos y formularios PDF</li>
+            <li>Extrae los campos que tú elijas</li>
+            <li>Exporta a Excel o JSON</li>
+            <li>Procesa varios documentos a la vez</li>
+            <li>Ideal para gestorías, inmobiliarias y empresas con papeleo</li>
+          </ul>
+        </div>
+        <div>
+          <div class="extractor-demo">
+            <div class="demo-header">📄 Demo — Extractor de facturas</div>
+            <div class="demo-body">
+              <div class="demo-file" id="demo-file" onclick="simulateUpload()">
+                📂 Haz clic para simular la subida de una factura
+              </div>
+              <div class="demo-fields">
+                <div class="demo-field"><span>Campo:</span> Nombre empresa</div>
+                <div class="demo-field"><span>Campo:</span> Fecha de factura</div>
+                <div class="demo-field"><span>Campo:</span> Importe total</div>
+                <div class="demo-field"><span>Campo:</span> NIF / CIF</div>
+              </div>
+              <button class="demo-run" onclick="runExtractor()">Extraer datos</button>
+              <div class="demo-result" id="demo-result">
+{
+  "empresa": "Suministros García S.L.",
+  "fecha": "03/06/2026",
+  "importe_total": "1.243,50 €",
+  "nif": "B-12345678"
+}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-inner">
+      <div class="contact-card">
+        <h2>¿Hablamos?</h2>
+        <p>Cuéntame qué necesita tu empresa y te preparo una propuesta en 24 horas.</p>
+        <div class="contact-btns">
+          <a href="mailto:jmartinlarraz@gmail.com" class="btn-white">Enviar email</a>
+          <a href="https://www.linkedin.com/in/javier-martin-larraz/" target="_blank" class="btn-outline">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Javier Martín Larraz · Soluciones IA para empresas</p>
+  </footer>
+
+  <script>
+    // DEMO CHATBOT 1 — Clínica dental
+    const responses1 = {
+      "¿Cuáles son vuestros horarios?": "Abrimos de lunes a viernes de 9:00 a 20:00 y sábados de 9:00 a 14:00. ¿Quieres que te ayude a pedir cita?",
+      "¿Aceptáis nuevos pacientes?": "¡Claro! Estamos aceptando nuevos pacientes. Puedo recogerte el nombre y teléfono y os llamamos para confirmar la primera visita.",
+      "¿Cuánto cuesta una limpieza?": "La limpieza dental completa tiene un precio de 65€ e incluye revisión con el doctor. ¿Quieres más información sobre otros tratamientos?",
+    };
+    const default1 = "Entiendo tu consulta. Para darte información más detallada, ¿me puedes dejar tu nombre y teléfono? Nos pondremos en contacto contigo en menos de 2 horas.";
+
+    function askDemo1(text) {
+      if (!text.trim()) return;
+      document.getElementById('chat1-input').value = '';
+      document.getElementById('chat1-suggestions').style.display = 'none';
+      addMsg('chat1-messages', text, 'user');
+      setTimeout(() => {
+        const reply = responses1[text] || default1;
+        addMsg('chat1-messages', reply, 'bot');
+      }, 600);
+    }
+
+    // DEMO CHATBOT 2 — RAG inmobiliaria
+    const responses2 = {
+      "¿Qué documentos necesita un comprador extranjero?": "Según nuestro manual, un comprador extranjero necesita: NIE vigente, pasaporte, justificante de fondos y en caso de hipoteca, nóminas de los últimos 3 meses traducidas. ¿Necesitas más detalles?",
+      "¿Cuál es el proceso de firma?": "El proceso tiene 3 pasos: (1) Reserva con señal de 3.000€, (2) Contrato de arras en 10 días, (3) Firma ante notario en un plazo máximo de 60 días. ¿Te explico algún paso en detalle?",
+      "¿Qué comisión aplicamos?": "Según nuestra política interna, la comisión estándar es del 3% + IVA sobre el precio de venta, negociable en operaciones superiores a 500.000€. ¿Necesitas el desglose para una operación concreta?",
+    };
+    const default2 = "He buscado en los documentos internos pero no tengo información específica sobre eso. Te recomiendo consultar directamente con el equipo o revisar el manual de procedimientos actualizado.";
+
+    function askDemo2(text) {
+      if (!text.trim()) return;
+      document.getElementById('chat2-input').value = '';
+      addMsg('chat2-messages', text, 'user');
+      setTimeout(() => {
+        const reply = responses2[text] || default2;
+        addMsg('chat2-messages', reply, 'bot');
+      }, 600);
+    }
+
+    // DEMO EXTRACTOR
+    function simulateUpload() {
+      const el = document.getElementById('demo-file');
+      el.classList.add('active');
+      el.textContent = '✅ factura_junio_2026.pdf cargada';
+    }
+
+    function runExtractor() {
+      setTimeout(() => {
+        document.getElementById('demo-result').classList.add('show');
+      }, 800);
+    }
+
+    function addMsg(containerId, text, role) {
+      const container = document.getElementById(containerId);
+      const div = document.createElement('div');
+      div.className = `msg msg-${role}`;
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+  </script>
+</body>
+</html>
